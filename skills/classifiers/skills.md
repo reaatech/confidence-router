@@ -1,11 +1,13 @@
 # Classifier Agent
 
 ## Purpose
+
 Implement the pluggable classifier system in `@reaatech/confidence-router-classifiers`, including three built-in classifier types (keyword, embedding similarity, LLM) and a registry with prioritized fallback chain execution.
 
 ## Capabilities
 
 ### Classifier Architecture
+
 - Implement `Classifier` interface from `@reaatech/confidence-router-core`
 - Create `ClassifierRegistry` for named registration and fallback chains
 - Support classifier priority ordering and enable/disable toggling
@@ -13,18 +15,21 @@ Implement the pluggable classifier system in `@reaatech/confidence-router-classi
 ### Built-in Classifiers
 
 #### KeywordClassifier
+
 - Pattern matching with `substring`, `exact` (word boundary), and `regex` modes
 - Weighted keyword scoring: `confidence = min(1, matches/keywords * weight)`
 - Case-sensitive mode support
 - Duplicate label detection and config validation
 
 #### EmbeddingSimilarityClassifier
+
 - Cosine similarity between input embedding and reference vectors
 - Pluggable `embeddingProvider` (constructor or context)
 - Vector dimension validation
 - Sorted predictions by similarity score
 
 #### LLMClassifier
+
 - OpenAI and Anthropic chat completions via native `fetch` (no SDKs)
 - JSON structured output with `{ predictions: [{ label, confidence }] }` format
 - Exponential backoff retry (configurable attempts)
@@ -32,18 +37,21 @@ Implement the pluggable classifier system in `@reaatech/confidence-router-classi
 - API key resolution: constructor option → `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` env var
 
 ### Classifier Registry
+
 - Named classifier registration; first enabled classifier becomes default
 - `classify(input, name?, context?)` — direct or default classifier invocation
 - `getFallbackChain(input)` — tries all enabled classifiers in priority order
 - Full error chain reporting when all classifiers fail
 
 ## Triggers
+
 - Classifier integration requirements
 - Adding a new classifier type
 - Performance optimization of existing classifiers
 - Fallback chain configuration
 
 ## Dependencies
+
 - Core Engine Agent (package: `@reaatech/confidence-router-core` for types/errors)
 - Project Setup Agent (for package scaffolding)
 
@@ -68,6 +76,7 @@ packages/classifiers/
 ## Examples
 
 ### Classifier Interface (from core)
+
 ```typescript
 interface Classifier {
   name: string;
@@ -80,6 +89,7 @@ interface Classifier {
 ```
 
 ### KeywordClassifier
+
 ```typescript
 import { KeywordClassifier } from '@reaatech/confidence-router-classifiers';
 
@@ -93,6 +103,7 @@ const result = await classifier.classify('I want to book a flight');
 ```
 
 ### LLMClassifier
+
 ```typescript
 import { LLMClassifier } from '@reaatech/confidence-router-classifiers';
 
@@ -107,8 +118,13 @@ const classifier = new LLMClassifier({
 ```
 
 ### Fallback Chain
+
 ```typescript
-import { ClassifierRegistry, KeywordClassifier, LLMClassifier } from '@reaatech/confidence-router-classifiers';
+import {
+  ClassifierRegistry,
+  KeywordClassifier,
+  LLMClassifier,
+} from '@reaatech/confidence-router-classifiers';
 
 const registry = new ClassifierRegistry();
 registry.register(new KeywordClassifier(patterns, { priority: 1 }));
@@ -121,16 +137,19 @@ const result = await registry.getFallbackChain('I need help');
 ## Quality Standards
 
 ### Classifier Quality
+
 - All classifiers implement the `Classifier` interface from core
 - Confidence scores normalized to [0, 1]
 - Config validation throws `RouterError` with descriptive messages
 
 ### Performance
+
 - KeywordClassifier: < 1ms per classification
 - EmbeddingSimilarityClassifier: provider-dependent
 - LLMClassifier: API-dependent (500ms–2s) with configurable timeout
 
 ### Testing
+
 - Per-classifier unit tests covering all modes/configurations
 - Edge cases: empty patterns, duplicate labels, invalid vectors, API errors
 - LLMClassifier tests use `globalThis.fetch` mocking (no real API calls)
@@ -138,6 +157,7 @@ const result = await registry.getFallbackChain('I need help');
 ## Error Handling
 
 All classifiers throw `RouterError` from core with appropriate `RouterErrorType`:
+
 - `CONFIGURATION_ERROR` — invalid patterns, missing labels, duplicate configs
 - `CLASSIFICATION_ERROR` — invalid API responses, bad JSON, unknown labels
 - `CLASSIFIER_NOT_FOUND` — registry lookup failures

@@ -1,34 +1,40 @@
 # Multi-Language Agent
 
 ## Purpose
+
 Implement internationalization support in `@reaatech/confidence-router-languages`, including 47 built-in locale configurations, a language manager with English fallback, and a template-based clarification prompt generator.
 
 ## Capabilities
 
 ### Language System Implementation
+
 - Implement ISO 639-1 language code support across 47 locales
 - Create `LanguageManager` class with registry, lookup, and add/remove
 - Implement automatic English fallback for unknown codes
 - Support both LTR and RTL writing directions
 
 ### Clarification Prompt Generation
+
 - Implement `PromptGenerator` class with template interpolation
 - Format prediction options using locale-specific separators and conjunctions
 - Support custom `{options}` templates
 - Handle 2-item (conjunction) vs 3+ item (list + conjunction) formatting
 
 ### Locale Configuration
+
 - Define `LanguageConfig` interface in `@reaatech/confidence-router-core`
 - Each locale: code, name, nativeName, direction, clarificationTemplates, formatting
 - 47 static config files in `packages/languages/src/configs/`
 
 ## Triggers
+
 - Internationalization requirements
 - Adding a new language
 - Prompt template changes
 - Locale formatting updates
 
 ## Dependencies
+
 - Core Engine Agent (package: `@reaatech/confidence-router-core` for `LanguageConfig`, `Prediction`, `RouterError`)
 - Project Setup Agent (for package scaffolding)
 
@@ -53,32 +59,34 @@ packages/languages/
 
 ## Supported Languages (47)
 
-| Region | Languages |
-|--------|-----------|
-| **Major (12)** | English, Spanish, French, German, Italian, Portuguese, Dutch, Russian, Japanese, Korean, Chinese (Simplified & Traditional), Arabic |
+| Region            | Languages                                                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Major (12)**    | English, Spanish, French, German, Italian, Portuguese, Dutch, Russian, Japanese, Korean, Chinese (Simplified & Traditional), Arabic      |
 | **European (15)** | Polish, Swedish, Norwegian, Danish, Finnish, Czech, Slovak, Hungarian, Romanian, Bulgarian, Croatian, Serbian, Slovenian, Greek, Turkish |
-| **Asian (13)** | Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Thai, Vietnamese, Indonesian, Malay, Filipino |
-| **RTL (4)** | Arabic, Hebrew, Persian, Urdu |
-| **Other (3)** | Swahili, Afrikaans |
+| **Asian (13)**    | Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Thai, Vietnamese, Indonesian, Malay, Filipino                      |
+| **RTL (4)**       | Arabic, Hebrew, Persian, Urdu                                                                                                            |
+| **Other (3)**     | Swahili, Afrikaans                                                                                                                       |
 
 All 47 locales are loaded at `LanguageManager` construction time from static TypeScript configs.
 
 ## Examples
 
 ### LanguageManager
+
 ```typescript
 import { LanguageManager } from '@reaatech/confidence-router-languages';
 
 const lm = new LanguageManager();
-lm.getLanguage('es').name;           // 'Spanish'
-lm.getLanguage('ja').direction;      // 'ltr'
-lm.getLanguage('ar').direction;      // 'rtl'
-lm.getLanguage('xx').name;           // 'English' (fallback)
-lm.hasLanguage('fr');                // true
-lm.getSupportedLanguages().length;   // 47
+lm.getLanguage('es').name; // 'Spanish'
+lm.getLanguage('ja').direction; // 'ltr'
+lm.getLanguage('ar').direction; // 'rtl'
+lm.getLanguage('xx').name; // 'English' (fallback)
+lm.hasLanguage('fr'); // true
+lm.getSupportedLanguages().length; // 47
 ```
 
 ### PromptGenerator
+
 ```typescript
 import { PromptGenerator, LanguageManager } from '@reaatech/confidence-router-languages';
 
@@ -89,12 +97,13 @@ const prompt = pg.generate(
     { confidence: 0.55, label: 'book_flight' },
     { confidence: 0.45, label: 'check_status' },
   ],
-  'es'
+  'es',
 );
 // → "¿Quisiste decir: book_flight o check_status?"
 ```
 
 ### Adding a Custom Language
+
 ```typescript
 import type { LanguageConfig } from '@reaatech/confidence-router-core';
 import { LanguageManager } from '@reaatech/confidence-router-languages';
@@ -111,6 +120,7 @@ lm.addLanguage({
 ```
 
 ### Multiple Language Loop
+
 ```typescript
 for (const code of ['en', 'es', 'ja', 'ar']) {
   console.log(pg.generate(predictions, code));
@@ -124,16 +134,19 @@ for (const code of ['en', 'es', 'ja', 'ar']) {
 ## Quality Standards
 
 ### Locale Quality
+
 - 47 built-in locales, each with native speaker-verified templates
 - Consistent template format: `{options}` placeholder
 - Locale-aware list separators and conjunctions
 
 ### Code Quality
+
 - 100% TypeScript strict mode
 - English fallback ensures no crash on unknown codes
 - `RouterError.LANGUAGE_NOT_SUPPORTED` when default locale is missing
 
 ### Performance
+
 - All 47 configs loaded at constructor time (static imports)
 - Prompt generation < 1ms
 - Memory: ~5KB for all locale configs combined

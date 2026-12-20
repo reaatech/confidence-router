@@ -29,103 +29,104 @@ pnpm add @reaatech/confidence-router-languages
 ## Quick Start
 
 ```typescript
-import { LanguageManager, PromptGenerator } from "@reaatech/confidence-router-languages";
+import { LanguageManager, PromptGenerator } from '@reaatech/confidence-router-languages';
 
 const languages = new LanguageManager();
 const prompt = new PromptGenerator(languages);
 
 const text = prompt.generate(
   [
-    { confidence: 0.55, label: "book_flight" },
-    { confidence: 0.45, label: "check_status" },
+    { confidence: 0.55, label: 'book_flight' },
+    { confidence: 0.45, label: 'check_status' },
   ],
-  "es" // Spanish
+  'es', // Spanish
 );
 // → "¿Quisiste decir: book_flight o check_status?"
 ```
 
 ## Built-in Languages
 
-| Code | Language | Direction |
-|------|----------|-----------|
-| `en` | English | ltr |
-| `es` | Spanish | ltr |
-| `fr` | French | ltr |
-| `de` | German | ltr |
-| `it` | Italian | ltr |
-| `pt` | Portuguese | ltr |
-| `nl` | Dutch | ltr |
-| `ru` | Russian | ltr |
-| `ja` | Japanese | ltr |
-| `ko` | Korean | ltr |
-| `zh-cn` | Chinese (Simplified) | ltr |
-| `zh-tw` | Chinese (Traditional) | ltr |
-| `ar` | Arabic | rtl |
-| `he` | Hebrew | rtl |
-| `fa` | Persian | rtl |
-| `ur` | Urdu | rtl |
-| `hi` | Hindi | ltr |
-| `bn` | Bengali | ltr |
-| `ta` | Tamil | ltr |
-| `te` | Telugu | ltr |
-| `mr` | Marathi | ltr |
-| `gu` | Gujarati | ltr |
-| `kn` | Kannada | ltr |
-| `ml` | Malayalam | ltr |
-| `tr` | Turkish | ltr |
-| `pl` | Polish | ltr |
-| `sv` | Swedish | ltr |
-| `no` | Norwegian | ltr |
-| `da` | Danish | ltr |
-| `fi` | Finnish | ltr |
-| `cs` | Czech | ltr |
-| `el` | Greek | ltr |
-| `th` | Thai | ltr |
-| `vi` | Vietnamese | ltr |
-| `id` | Indonesian | ltr |
-| `ms` | Malay | ltr |
-| `fil` | Filipino | ltr |
-| `ro` | Romanian | ltr |
-| `bg` | Bulgarian | ltr |
-| `hr` | Croatian | ltr |
-| `sr` | Serbian | ltr |
-| `sl` | Slovenian | ltr |
-| `hu` | Hungarian | ltr |
-| `sk` | Slovak | ltr |
-| `uk` | Ukrainian | ltr |
-| `sw` | Swahili | ltr |
-| `af` | Afrikaans | ltr |
+| Code    | Language              | Direction |
+| ------- | --------------------- | --------- |
+| `en`    | English               | ltr       |
+| `es`    | Spanish               | ltr       |
+| `fr`    | French                | ltr       |
+| `de`    | German                | ltr       |
+| `it`    | Italian               | ltr       |
+| `pt`    | Portuguese            | ltr       |
+| `nl`    | Dutch                 | ltr       |
+| `ru`    | Russian               | ltr       |
+| `ja`    | Japanese              | ltr       |
+| `ko`    | Korean                | ltr       |
+| `zh-cn` | Chinese (Simplified)  | ltr       |
+| `zh-tw` | Chinese (Traditional) | ltr       |
+| `ar`    | Arabic                | rtl       |
+| `he`    | Hebrew                | rtl       |
+| `fa`    | Persian               | rtl       |
+| `ur`    | Urdu                  | rtl       |
+| `hi`    | Hindi                 | ltr       |
+| `bn`    | Bengali               | ltr       |
+| `ta`    | Tamil                 | ltr       |
+| `te`    | Telugu                | ltr       |
+| `mr`    | Marathi               | ltr       |
+| `gu`    | Gujarati              | ltr       |
+| `kn`    | Kannada               | ltr       |
+| `ml`    | Malayalam             | ltr       |
+| `tr`    | Turkish               | ltr       |
+| `pl`    | Polish                | ltr       |
+| `sv`    | Swedish               | ltr       |
+| `no`    | Norwegian             | ltr       |
+| `da`    | Danish                | ltr       |
+| `fi`    | Finnish               | ltr       |
+| `cs`    | Czech                 | ltr       |
+| `el`    | Greek                 | ltr       |
+| `th`    | Thai                  | ltr       |
+| `vi`    | Vietnamese            | ltr       |
+| `id`    | Indonesian            | ltr       |
+| `ms`    | Malay                 | ltr       |
+| `fil`   | Filipino              | ltr       |
+| `ro`    | Romanian              | ltr       |
+| `bg`    | Bulgarian             | ltr       |
+| `hr`    | Croatian              | ltr       |
+| `sr`    | Serbian               | ltr       |
+| `sl`    | Slovenian             | ltr       |
+| `hu`    | Hungarian             | ltr       |
+| `sk`    | Slovak                | ltr       |
+| `uk`    | Ukrainian             | ltr       |
+| `sw`    | Swahili               | ltr       |
+| `af`    | Afrikaans             | ltr       |
 
 ## API Reference
 
 ### LanguageManager
 
 ```typescript
-import { LanguageManager } from "@reaatech/confidence-router-languages";
+import { LanguageManager } from '@reaatech/confidence-router-languages';
 
 const lm = new LanguageManager();
 ```
 
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `getLanguage(code)` | `LanguageConfig` | Retrieves config by ISO 639-1 code; falls back to English |
-| `addLanguage(config)` | `void` | Registers a custom language configuration |
-| `hasLanguage(code)` | `boolean` | Checks whether a language is supported |
-| `getSupportedLanguages()` | `string[]` | Returns all registered language codes |
+| Method                    | Returns          | Description                                               |
+| ------------------------- | ---------------- | --------------------------------------------------------- |
+| `getLanguage(code)`       | `LanguageConfig` | Retrieves config by ISO 639-1 code; falls back to English |
+| `addLanguage(config)`     | `void`           | Registers a custom language configuration                 |
+| `hasLanguage(code)`       | `boolean`        | Checks whether a language is supported                    |
+| `getSupportedLanguages()` | `string[]`       | Returns all registered language codes                     |
 
 ### PromptGenerator
 
 ```typescript
-import { PromptGenerator } from "@reaatech/confidence-router-languages";
+import { PromptGenerator } from '@reaatech/confidence-router-languages';
 
 const pg = new PromptGenerator(languageManager);
 ```
 
-| Method | Returns | Description |
-|--------|---------|-------------|
+| Method                                                              | Returns  | Description                                                  |
+| ------------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
 | `generate(predictions, languageCode, customTemplate?, maxOptions?)` | `string` | Formats a clarification prompt with sorted prediction labels |
 
 The `generate` method:
+
 1. Looks up the language config
 2. Sorts predictions by confidence descending
 3. Truncates to `maxOptions` (default: 3)
@@ -137,29 +138,29 @@ The `generate` method:
 Custom templates use the `{options}` placeholder:
 
 ```typescript
-const template = "Which of these did you mean: {options}";
-const text = pg.generate(predictions, "en", template);
+const template = 'Which of these did you mean: {options}';
+const text = pg.generate(predictions, 'en', template);
 // → "Which of these did you mean: book_flight, check_status, or cancel_booking"
 ```
 
 ### Adding a Custom Language
 
 ```typescript
-import type { LanguageConfig } from "@reaatech/confidence-router-core";
-import { LanguageManager } from "@reaatech/confidence-router-languages";
+import type { LanguageConfig } from '@reaatech/confidence-router-core';
+import { LanguageManager } from '@reaatech/confidence-router-languages';
 
 const lm = new LanguageManager();
 lm.addLanguage({
-  code: "eo",
-  name: "Esperanto",
-  nativeName: "Esperanto",
-  direction: "ltr",
+  code: 'eo',
+  name: 'Esperanto',
+  nativeName: 'Esperanto',
+  direction: 'ltr',
   clarificationTemplates: {
-    basic: "Ĉu vi celis: {options}?",
+    basic: 'Ĉu vi celis: {options}?',
   },
   formatting: {
-    listSeparator: ", ",
-    conjunction: "aŭ",
+    listSeparator: ', ',
+    conjunction: 'aŭ',
   },
 });
 ```
@@ -172,11 +173,16 @@ lm.addLanguage({
 const languages = new LanguageManager();
 const prompt = new PromptGenerator(languages);
 
-for (const code of ["en", "es", "ja", "ar"]) {
-  console.log(prompt.generate([
-    { confidence: 0.55, label: "book" },
-    { confidence: 0.45, label: "status" },
-  ], code));
+for (const code of ['en', 'es', 'ja', 'ar']) {
+  console.log(
+    prompt.generate(
+      [
+        { confidence: 0.55, label: 'book' },
+        { confidence: 0.45, label: 'status' },
+      ],
+      code,
+    ),
+  );
 }
 
 // en: "Did you mean: book or status?"

@@ -61,13 +61,13 @@ The leaf package containing all shared types, error classes, configuration utili
 
 #### Exports
 
-| Category | Items |
-|----------|-------|
-| Types | `Prediction`, `ClassificationResult`, `RoutingDecision`, `DecisionType`, `RouterConfig`, `Classifier`, `LanguageConfig`, `EvaluationDataset`, `EvaluationMetrics`, and more |
-| Errors | `RouterError` class with `RouterErrorType` enum (6 variants) |
-| Config | `DEFAULT_CONFIG`, `validateConfig()`, `mergeConfig()` |
-| Engine | `DecisionEngine` — pure-function threshold evaluator |
-| DI interfaces | `RouterInterface`, `ClassifierRegistryInterface`, `LanguageManagerInterface`, `PromptGeneratorInterface`, `ConfidenceRouterDeps` |
+| Category      | Items                                                                                                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Types         | `Prediction`, `ClassificationResult`, `RoutingDecision`, `DecisionType`, `RouterConfig`, `Classifier`, `LanguageConfig`, `EvaluationDataset`, `EvaluationMetrics`, and more |
+| Errors        | `RouterError` class with `RouterErrorType` enum (6 variants)                                                                                                                |
+| Config        | `DEFAULT_CONFIG`, `validateConfig()`, `mergeConfig()`                                                                                                                       |
+| Engine        | `DecisionEngine` — pure-function threshold evaluator                                                                                                                        |
+| DI interfaces | `RouterInterface`, `ClassifierRegistryInterface`, `LanguageManagerInterface`, `PromptGeneratorInterface`, `ConfidenceRouterDeps`                                            |
 
 #### Decision Logic
 
@@ -84,11 +84,11 @@ The `DecisionEngine` is a stateless evaluator: receive a `ClassificationResult`,
 
 Three built-in classifiers and a registry for fallback chain execution.
 
-| Classifier | Type | Approach |
-|------------|------|----------|
-| `KeywordClassifier` | Deterministic | Pattern matching (substring, exact, regex) with weighted scoring |
-| `EmbeddingSimilarityClassifier` | Vector | Cosine similarity between input and reference embeddings |
-| `LLMClassifier` | LLM API | OpenAI or Anthropic chat completions with JSON structured output |
+| Classifier                      | Type          | Approach                                                         |
+| ------------------------------- | ------------- | ---------------------------------------------------------------- |
+| `KeywordClassifier`             | Deterministic | Pattern matching (substring, exact, regex) with weighted scoring |
+| `EmbeddingSimilarityClassifier` | Vector        | Cosine similarity between input and reference embeddings         |
+| `LLMClassifier`                 | LLM API       | OpenAI or Anthropic chat completions with JSON structured output |
 
 All classifiers implement the `Classifier` interface from core:
 
@@ -104,6 +104,7 @@ interface Classifier {
 ```
 
 The `ClassifierRegistry` provides:
+
 - **Named registration** — classifiers are keyed by name, first enabled one is default
 - **Fallback chains** — tries each classifier in priority order until one succeeds
 - **Typed error propagation** — if all fail, a `RouterError` with `CLASSIFIER_NOT_FOUND` code surfaces the full chain of failures
@@ -112,13 +113,14 @@ The `ClassifierRegistry` provides:
 
 47 built-in locale configurations (Afrikaans to Zulu) with localized clarification prompt templates and formatting conventions.
 
-| Component | Role |
-|-----------|------|
-| `LanguageManager` | Registry of `LanguageConfig` objects, English fallback, custom language support |
+| Component         | Role                                                                                              |
+| ----------------- | ------------------------------------------------------------------------------------------------- |
+| `LanguageManager` | Registry of `LanguageConfig` objects, English fallback, custom language support                   |
 | `PromptGenerator` | Formats `{options}` template strings with locale-aware separators, conjunctions, and RTL handling |
-| `configs/*.ts` | 47 static config files, each exporting a `LanguageConfig` |
+| `configs/*.ts`    | 47 static config files, each exporting a `LanguageConfig`                                         |
 
 Each `LanguageConfig` includes:
+
 - ISO 639-1 code, native name, direction (`ltr` / `rtl`)
 - Clarification templates with `{options}` placeholder
 - Locale-specific list separators (`", "` vs `"、"`) and conjunctions (`"or"` vs `"还是"`)
@@ -138,6 +140,7 @@ class ThresholdOptimizer {
 Key design: accepts a `RouterInterface` (from core), not a concrete `ConfidenceRouter`. This decouples evaluation from the barrel package. Any object implementing `decide()`, `getConfig()`, and `updateConfig()` is valid.
 
 The optimizer:
+
 1. Iterates route/fallback threshold combinations (default: 10 × 9 grid)
 2. Skips invalid pairs (`fallback >= route`)
 3. Scores each combination by F1
@@ -174,7 +177,11 @@ class ConfidenceRouter {
 
   // Evaluation
   evaluate(dataset: EvaluationDataset): EvaluationMetrics;
-  optimizeThresholds(dataset: EvaluationDataset, routeThresholds?, fallbackThresholds?): OptimizedThresholds;
+  optimizeThresholds(
+    dataset: EvaluationDataset,
+    routeThresholds?,
+    fallbackThresholds?,
+  ): OptimizedThresholds;
 }
 ```
 
@@ -191,6 +198,7 @@ interface ConfidenceRouterDeps {
 ```
 
 When omitted, defaults wire concrete implementations from the sub-packages. This enables:
+
 - Swapping language backends without touching classifier logic
 - Injecting mocks for testing
 - Replacing individual components in production without forking
@@ -301,12 +309,12 @@ All errors carry `type: RouterErrorType`, `message: string`, and optional `detai
 
 ### Error Recovery
 
-| Scenario | Recovery |
-|----------|----------|
-| Unsupported language code | Falls back to English (`"en"`) |
-| Invalid classifier output | `RouterError` with descriptive message |
+| Scenario                              | Recovery                                         |
+| ------------------------------------- | ------------------------------------------------ |
+| Unsupported language code             | Falls back to English (`"en"`)                   |
+| Invalid classifier output             | `RouterError` with descriptive message           |
 | All classifiers fail (fallback chain) | `RouterError` with `{ attempts: [...failures] }` |
-| Invalid configuration thresholds | Throws on construction, must be fixed before use |
+| Invalid configuration thresholds      | Throws on construction, must be fixed before use |
 
 ## Release Pipeline
 
@@ -328,24 +336,24 @@ changesets/action@v1
 
 ## Performance Considerations
 
-| Target | Value |
-|--------|-------|
-| Decision time (core engine) | < 1ms per evaluation |
-| Keyword classifier | < 1ms per classification |
-| Embedding classifier | < 10ms (depends on provider) |
-| LLM classifier | API-dependent (500ms–2s) |
-| Bundle size (per package) | < 20KB gzipped |
-| Language loading | < 10ms for 47-locale init |
+| Target                      | Value                        |
+| --------------------------- | ---------------------------- |
+| Decision time (core engine) | < 1ms per evaluation         |
+| Keyword classifier          | < 1ms per classification     |
+| Embedding classifier        | < 10ms (depends on provider) |
+| LLM classifier              | API-dependent (500ms–2s)     |
+| Bundle size (per package)   | < 20KB gzipped               |
+| Language loading            | < 10ms for 47-locale init    |
 
 ## Package Dependency Rules
 
-| Package | Internal Dependencies | Runtime Dependencies |
-|---------|----------------------|---------------------|
-| `core` | none | none |
-| `classifiers` | `core` (types + errors) | none (uses native `fetch`) |
-| `languages` | `core` (types + errors) | none |
-| `evaluation` | `core` (types + errors + RouterInterface) | none |
-| `confidence-router` | `core`, `classifiers`, `languages`, `evaluation` | none |
+| Package             | Internal Dependencies                            | Runtime Dependencies       |
+| ------------------- | ------------------------------------------------ | -------------------------- |
+| `core`              | none                                             | none                       |
+| `classifiers`       | `core` (types + errors)                          | none (uses native `fetch`) |
+| `languages`         | `core` (types + errors)                          | none                       |
+| `evaluation`        | `core` (types + errors + RouterInterface)        | none                       |
+| `confidence-router` | `core`, `classifiers`, `languages`, `evaluation` | none                       |
 
 The entire ecosystem has zero external runtime dependencies beyond Node.js built-ins. The LLM classifier uses native `fetch` (Node 18+).
 
