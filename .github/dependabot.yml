@@ -6,20 +6,34 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "09:00"
-      timezone: "UTC"
-    versioning-strategy: "increase"
-    open-pull-requests-limit: 10
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-minor"]
+      timezone: "America/Chicago"
+    versioning-strategy: increase
     commit-message:
-      prefix: "chore"
-      prefix-development: "chore"
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
       include: "scope"
+    groups:
+      patch-updates:
+        applies-to: version-updates
+        update-types:
+          - "patch"
+        patterns:
+          - "*"
+      minor-updates:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+        patterns:
+          - "*"
+      major-updates:
+        applies-to: version-updates
+        update-types:
+          - "major"
+        patterns:
+          - "*"
     labels:
       - "dependencies"
-    reviewers:
-      - "reaatech/confidence-router-maintainers"
+    open-pull-requests-limit: 15
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -27,10 +41,29 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "09:00"
-      timezone: "UTC"
+      timezone: "America/Chicago"
     commit-message:
       prefix: "ci"
       include: "scope"
+    groups:
+      ci-patch-updates:
+        applies-to: version-updates
+        update-types:
+          - "patch"
+        patterns:
+          - "*"
+      ci-minor-updates:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+        patterns:
+          - "*"
+      ci-major-updates:
+        applies-to: version-updates
+        update-types:
+          - "major"
+        patterns:
+          - "*"
     labels:
       - "dependencies"
       - "ci"

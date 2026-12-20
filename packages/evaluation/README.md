@@ -28,14 +28,14 @@ pnpm add @reaatech/confidence-router-evaluation
 ## Quick Start
 
 ```typescript
-import { ThresholdOptimizer } from "@reaatech/confidence-router-evaluation";
-import type { RouterInterface, EvaluationDataset } from "@reaatech/confidence-router-core";
+import { ThresholdOptimizer } from '@reaatech/confidence-router-evaluation';
+import type { RouterInterface, EvaluationDataset } from '@reaatech/confidence-router-core';
 
 const dataset: EvaluationDataset = {
   examples: [
-    { input: "book a flight", expectedLabel: "book_flight" },
-    { input: "cancel my reservation", expectedLabel: "cancel_booking" },
-    { input: "check my flight status", expectedLabel: "check_status" },
+    { input: 'book a flight', expectedLabel: 'book_flight' },
+    { input: 'cancel my reservation', expectedLabel: 'cancel_booking' },
+    { input: 'check my flight status', expectedLabel: 'check_status' },
   ],
 };
 
@@ -56,7 +56,7 @@ console.log(`Best route: ${optimal.routeThreshold}, fallback: ${optimal.fallback
 ### `ThresholdOptimizer`
 
 ```typescript
-import { ThresholdOptimizer } from "@reaatech/confidence-router-evaluation";
+import { ThresholdOptimizer } from '@reaatech/confidence-router-evaluation';
 ```
 
 #### Constructor
@@ -69,19 +69,19 @@ Validates that the dataset has examples with `input` and `expectedLabel` fields.
 
 #### Methods
 
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `evaluateWithCurrentThresholds()` | `EvaluationMetrics` | Scores the router's current thresholds against the dataset |
-| `gridSearch(routeThresholds?, fallbackThresholds?)` | `OptimizedThresholds` | Searches threshold combinations to maximize F1 score |
+| Method                                              | Returns               | Description                                                |
+| --------------------------------------------------- | --------------------- | ---------------------------------------------------------- |
+| `evaluateWithCurrentThresholds()`                   | `EvaluationMetrics`   | Scores the router's current thresholds against the dataset |
+| `gridSearch(routeThresholds?, fallbackThresholds?)` | `OptimizedThresholds` | Searches threshold combinations to maximize F1 score       |
 
 ### `EvaluationMetrics`
 
 ```typescript
 {
-  accuracy: number;           // 0–1
-  precision: number;          // 0–1
-  recall: number;             // 0–1
-  f1Score: number;            // 0–1
+  accuracy: number; // 0–1
+  precision: number; // 0–1
+  recall: number; // 0–1
+  f1Score: number; // 0–1
   confusionMatrix: ConfusionMatrix;
   decisionsByType: Record<DecisionType, number>;
 }
@@ -93,7 +93,7 @@ Validates that the dataset has examples with `input` and `expectedLabel` fields.
 {
   routeThreshold: number;
   fallbackThreshold: number;
-  score: number;              // best F1 score achieved
+  score: number; // best F1 score achieved
   metrics: EvaluationMetrics; // full metrics at the optimal thresholds
 }
 ```
@@ -116,8 +116,8 @@ When evaluation examples don't include `predictions` (classifier output), `Thres
 ```typescript
 const dataset: EvaluationDataset = {
   examples: [
-    { input: "I need to fly to Tokyo", expectedLabel: "book_flight" },
-    { input: "Where is my package?", expectedLabel: "track_order" },
+    { input: 'I need to fly to Tokyo', expectedLabel: 'book_flight' },
+    { input: 'Where is my package?', expectedLabel: 'track_order' },
   ],
 };
 
@@ -134,11 +134,11 @@ For more accurate evaluation, include actual classifier predictions:
 const dataset: EvaluationDataset = {
   examples: [
     {
-      input: "fly to Paris tomorrow",
-      expectedLabel: "book_flight",
+      input: 'fly to Paris tomorrow',
+      expectedLabel: 'book_flight',
       predictions: [
-        { label: "book_flight", confidence: 0.91 },
-        { label: "check_status", confidence: 0.09 },
+        { label: 'book_flight', confidence: 0.91 },
+        { label: 'check_status', confidence: 0.09 },
       ],
     },
   ],
@@ -152,8 +152,8 @@ const metrics = optimizer.evaluateWithCurrentThresholds();
 
 ```typescript
 const result = optimizer.gridSearch(
-  [0.75, 0.80, 0.85, 0.90],  // route candidates
-  [0.15, 0.20, 0.25]          // fallback candidates
+  [0.75, 0.8, 0.85, 0.9], // route candidates
+  [0.15, 0.2, 0.25], // fallback candidates
 );
 ```
 

@@ -56,15 +56,18 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be repor
 
 1. Fork the repository on GitHub
 2. Clone your fork locally:
+
    ```bash
    git clone https://github.com/your-username/confidence-router.git
    cd confidence-router
    ```
 3. Add the upstream remote:
+
    ```bash
    git remote add upstream https://github.com/reaatech/confidence-router.git
    ```
 4. Install dependencies:
+
    ```bash
    pnpm install
    ```
@@ -110,15 +113,18 @@ pnpm format:check       # Check code formatting
 ### Development Workflow
 
 1. Create a new branch for your feature:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
 2. Make your changes and commit them:
+
    ```bash
    git add .
    git commit -m "feat: add your feature"
    ```
 3. Push to your fork:
+
    ```bash
    git push origin feature/your-feature-name
    ```
@@ -150,12 +156,14 @@ Before creating bug reports, please check existing issues. When creating a bug r
 - Environment details (Node.js version, OS, etc.)
 
 **Example:**
+
 ```markdown
 **Bug Report**
 
 **Description:** Decision engine returns incorrect routing for confidence scores exactly at threshold
 
 **Steps to Reproduce:**
+
 1. Set routeThreshold to 0.8
 2. Provide classification with confidence exactly 0.8
 3. Observe incorrect FALLBACK decision
@@ -164,6 +172,7 @@ Before creating bug reports, please check existing issues. When creating a bug r
 **Actual:** FALLBACK decision
 
 **Environment:**
+
 - Node.js: 20.10.0
 - OS: macOS 14.1
 - confidence-router: 1.0.0
@@ -210,6 +219,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 - `chore:` Build process or tooling changes
 
 **Examples:**
+
 ```bash
 feat: add multi-language clarification prompts
 fix: resolve threshold comparison edge case
@@ -245,13 +255,13 @@ describe('DecisionEngine', () => {
   beforeEach(() => {
     engine = new DecisionEngine({
       routeThreshold: 0.8,
-      fallbackThreshold: 0.3
+      fallbackThreshold: 0.3,
     });
   });
 
   it('should route when confidence exceeds threshold', async () => {
     const classification = {
-      predictions: [{ label: 'intent_a', confidence: 0.9 }]
+      predictions: [{ label: 'intent_a', confidence: 0.9 }],
     };
 
     const decision = await engine.decide(classification);
@@ -289,7 +299,7 @@ pnpm test:watch
 
 ### JSDoc Format
 
-```typescript
+````typescript
 /**
  * Makes a routing decision based on classification confidence scores.
  * 
@@ -311,11 +321,12 @@ pnpm test:watch
  * ```
  */
 async decide(classification: ClassificationResult): Promise<RoutingDecision>
-```
+````
 
 ### README Updates
 
 Update README.md when:
+
 - Adding new features
 - Changing existing APIs
 - Adding configuration options
@@ -336,6 +347,7 @@ Update README.md when:
 ### PR Title Format
 
 Use conventional commit format:
+
 - `feat: add new classifier type`
 - `fix: resolve memory leak in decision engine`
 - `docs: update configuration guide`
@@ -344,20 +356,24 @@ Use conventional commit format:
 
 ```markdown
 ## Description
+
 Brief description of changes
 
 ## Type of Change
+
 - [ ] Bug fix
 - [ ] New feature
 - [ ] Breaking change
 - [ ] Documentation update
 
 ## Testing
+
 - [ ] Tests added/updated
 - [ ] All tests pass
 - [ ] Coverage maintained/improved
 
 ## Checklist
+
 - [ ] Code follows project style guidelines
 - [ ] Self-review completed
 - [ ] Comments added for complex code
@@ -401,23 +417,29 @@ Agent skills automate development tasks. To create a new skill:
 # Agent Name
 
 ## Purpose
+
 Brief description of agent's purpose
 
 ## Capabilities
+
 - Capability 1
 - Capability 2
 - Capability 3
 
 ## Triggers
+
 When this agent should be activated
 
 ## Dependencies
+
 Other agents or systems this agent depends on
 
 ## Configuration
+
 Configuration options for this agent
 
 ## Examples
+
 Usage examples and scenarios
 ```
 
@@ -443,6 +465,7 @@ Usage examples and scenarios
 ### Recognition
 
 Contributors will be recognized in:
+
 - README.md contributors section
 - Release notes
 - Annual contributor highlights
@@ -450,6 +473,7 @@ Contributors will be recognized in:
 ### Becoming a Maintainer
 
 Active contributors may be invited to become maintainers:
+
 - Consistent contributions over time
 - Deep understanding of the codebase
 - Good communication skills

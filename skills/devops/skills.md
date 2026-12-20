@@ -1,17 +1,20 @@
 # DevOps Agent
 
 ## Purpose
+
 Handle CI/CD infrastructure, release automation, and deployment configuration for the confidence-router monorepo. Manages GitHub Actions workflows, Changesets publishing, npm + GitHub Packages dual registry, and Dependabot configuration.
 
 ## Capabilities
 
 ### CI/CD Pipeline
+
 - Configure `.github/workflows/ci.yml` with separated job structure
 - Set up pnpm store caching with `actions/cache@v4`
 - Configure test matrix across Node 20 and 22
 - Implement `all-checks` gate job for branch protection
 
 ### Release Automation
+
 - Configure `.github/workflows/release.yml` with `changesets/action@v1`
 - Set up npm publishing via `NPM_TOKEN` secret
 - Set up GitHub Packages mirror via `GITHUB_TOKEN`
@@ -19,17 +22,20 @@ Handle CI/CD infrastructure, release automation, and deployment configuration fo
 - Tag `push: branches: [main]` trigger after first manual publish
 
 ### Changesets Configuration
+
 - Configure `.changeset/config.json` with `access: public`
 - Set up `@changesets/changelog-github` for PR-linked changelogs
 - Configure `updateInternalDependencies: patch`
 - Manage `workspace:*` protocol for internal deps
 
 ### Dependency Management
+
 - Configure `.github/dependabot.yml` for weekly npm updates
 - Set up GitHub Actions version updates
 - Configure versioning strategy and reviewer assignment
 
 ### Repository Configuration
+
 - Maintain `.npmrc` with `shamefully-hoist=false` and `strict-peer-dependencies=true`
 - Maintain `.gitignore` with build artifact patterns
 - Configure `packageManager` field for pnpm version pinning
@@ -67,23 +73,23 @@ release:
 
 ## CI Job Matrix
 
-| Job | Needs | Purpose |
-|-----|-------|---------|
-| `install` | — | Install deps, cache pnpm store |
-| `audit` | — | Security vulnerability scan |
-| `format` | install | Biome format check |
-| `lint` | install | Biome lint check |
-| `typecheck` | install | Cross-package type checking |
-| `build` | lint, typecheck | Build all packages, upload artifacts |
-| `test` | build | Matrix: Node 20 + 22, download build artifacts |
-| `coverage` | build | Coverage report, upload + post summary |
-| `all-checks` | all above | Gate checker for branch protection |
+| Job          | Needs           | Purpose                                        |
+| ------------ | --------------- | ---------------------------------------------- |
+| `install`    | —               | Install deps, cache pnpm store                 |
+| `audit`      | —               | Security vulnerability scan                    |
+| `format`     | install         | Biome format check                             |
+| `lint`       | install         | Biome lint check                               |
+| `typecheck`  | install         | Cross-package type checking                    |
+| `build`      | lint, typecheck | Build all packages, upload artifacts           |
+| `test`       | build           | Matrix: Node 20 + 22, download build artifacts |
+| `coverage`   | build           | Coverage report, upload + post summary         |
+| `all-checks` | all above       | Gate checker for branch protection             |
 
 ## Secrets Configuration
 
-| Secret | Purpose | Set In |
-|--------|---------|--------|
-| `NPM_TOKEN` | Publish to npmjs.org | GitHub repo secrets |
+| Secret         | Purpose                                       | Set In                  |
+| -------------- | --------------------------------------------- | ----------------------- |
+| `NPM_TOKEN`    | Publish to npmjs.org                          | GitHub repo secrets     |
 | `GITHUB_TOKEN` | Publish to GitHub Packages (auto-provisioned) | Workflow `permissions:` |
 
 ## Package Manager & Engine Requirements
@@ -99,6 +105,7 @@ release:
 ## npm Publishing Checklist
 
 Before first publish:
+
 - [ ] `NPM_TOKEN` set in GitHub repo secrets
 - [ ] GitHub Actions permissions: Read and write + allow PR creation
 - [ ] `.changeset/config.json` has `access: public` + correct repo
@@ -109,6 +116,7 @@ Before first publish:
 - [ ] Release workflow starts with `workflow_dispatch` only (first publish)
 
 After first manual publish:
+
 - [ ] Add `push: branches: [main]` trigger to release.yml
 - [ ] Verify all packages return 200 from npm registry
 - [ ] Verify GitHub Packages mirror

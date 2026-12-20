@@ -28,15 +28,15 @@ pnpm add @reaatech/confidence-router-classifiers
 ## Quick Start
 
 ```typescript
-import { KeywordClassifier, ClassifierRegistry } from "@reaatech/confidence-router-classifiers";
+import { KeywordClassifier, ClassifierRegistry } from '@reaatech/confidence-router-classifiers';
 
 const classifier = new KeywordClassifier([
-  { label: "book_flight", keywords: ["flight", "fly", "ticket", "plane"] },
-  { label: "check_status", keywords: ["status", "check", "where", "track"] },
-  { label: "cancel_booking", keywords: ["cancel", "refund", "delete"] },
+  { label: 'book_flight', keywords: ['flight', 'fly', 'ticket', 'plane'] },
+  { label: 'check_status', keywords: ['status', 'check', 'where', 'track'] },
+  { label: 'cancel_booking', keywords: ['cancel', 'refund', 'delete'] },
 ]);
 
-const result = await classifier.classify("I want to book a flight to Paris");
+const result = await classifier.classify('I want to book a flight to Paris');
 // result.predictions[0] → { label: "book_flight", confidence: 0.5 }
 ```
 
@@ -47,59 +47,59 @@ const result = await classifier.classify("I want to book a flight to Paris");
 Fast, deterministic pattern matching. Zero external dependencies.
 
 ```typescript
-import { KeywordClassifier } from "@reaatech/confidence-router-classifiers";
+import { KeywordClassifier } from '@reaatech/confidence-router-classifiers';
 
 const classifier = new KeywordClassifier(
   [
-    { label: "book_flight", keywords: ["flight", "fly", "ticket"], weight: 1.0 },
-    { label: "cancel_booking", keywords: ["cancel", "refund"], mode: "substring" },
+    { label: 'book_flight', keywords: ['flight', 'fly', 'ticket'], weight: 1.0 },
+    { label: 'cancel_booking', keywords: ['cancel', 'refund'], mode: 'substring' },
   ],
-  { name: "intent-keywords", caseSensitive: false }
+  { name: 'intent-keywords', caseSensitive: false },
 );
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `name` | `string` | `"keyword"` | Classifier name for registration |
-| `priority` | `number` | `1` | Priority in fallback chain |
-| `enabled` | `boolean` | `true` | Whether this classifier is active |
-| `caseSensitive` | `boolean` | `false` | Match keywords case-sensitively |
+| Option          | Type      | Default     | Description                       |
+| --------------- | --------- | ----------- | --------------------------------- |
+| `name`          | `string`  | `"keyword"` | Classifier name for registration  |
+| `priority`      | `number`  | `1`         | Priority in fallback chain        |
+| `enabled`       | `boolean` | `true`      | Whether this classifier is active |
+| `caseSensitive` | `boolean` | `false`     | Match keywords case-sensitively   |
 
 **Pattern modes** (`MatchMode`):
 
-| Mode | Behavior |
-|------|----------|
+| Mode                    | Behavior                                         |
+| ----------------------- | ------------------------------------------------ |
 | `"substring"` (default) | Matches if keyword appears anywhere in the input |
-| `"exact"` | Matches on word boundaries only (`\bkeyword\b`) |
-| `"regex"` | Keywords are treated as regular expressions |
+| `"exact"`               | Matches on word boundaries only (`\bkeyword\b`)  |
+| `"regex"`               | Keywords are treated as regular expressions      |
 
 ### EmbeddingSimilarityClassifier
 
 Compares input embedding vectors against labeled reference vectors using cosine similarity.
 
 ```typescript
-import { EmbeddingSimilarityClassifier } from "@reaatech/confidence-router-classifiers";
+import { EmbeddingSimilarityClassifier } from '@reaatech/confidence-router-classifiers';
 
 const classifier = new EmbeddingSimilarityClassifier(
   [
-    { label: "positive", vector: [0.9, 0.1, 0.2] },
-    { label: "negative", vector: [-0.8, 0.3, 0.1] },
+    { label: 'positive', vector: [0.9, 0.1, 0.2] },
+    { label: 'negative', vector: [-0.8, 0.3, 0.1] },
   ],
   {
     embeddingProvider: async (text) => {
       // Call your embedding API
       return [0.8, 0.2, 0.1];
     },
-  }
+  },
 );
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `name` | `string` | `"embedding"` | Classifier name |
-| `priority` | `number` | `1` | Priority in fallback chain |
-| `enabled` | `boolean` | `true` | Whether active |
-| `embeddingProvider` | `(text: string) => Promise<number[]> \| number[]` | — | Function to generate embedding vectors |
+| Option              | Type                                              | Default       | Description                            |
+| ------------------- | ------------------------------------------------- | ------------- | -------------------------------------- |
+| `name`              | `string`                                          | `"embedding"` | Classifier name                        |
+| `priority`          | `number`                                          | `1`           | Priority in fallback chain             |
+| `enabled`           | `boolean`                                         | `true`        | Whether active                         |
+| `embeddingProvider` | `(text: string) => Promise<number[]> \| number[]` | —             | Function to generate embedding vectors |
 
 The `embeddingProvider` can also be passed at classify time via `context.embeddingProvider`.
 
@@ -108,30 +108,31 @@ The `embeddingProvider` can also be passed at classify time via `context.embeddi
 Uses OpenAI or Anthropic chat completions to classify input text into predefined labels.
 
 ```typescript
-import { LLMClassifier } from "@reaatech/confidence-router-classifiers";
+import { LLMClassifier } from '@reaatech/confidence-router-classifiers';
 
 const classifier = new LLMClassifier({
-  provider: "openai",
+  provider: 'openai',
   apiKey: process.env.OPENAI_API_KEY,
-  model: "gpt-4o-mini",
-  labels: ["book_flight", "check_status", "cancel_booking"],
+  model: 'gpt-4o-mini',
+  labels: ['book_flight', 'check_status', 'cancel_booking'],
   timeout: 15000,
   retries: 2,
 });
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `provider` | `"openai" \| "anthropic"` | (required) | LLM provider |
-| `apiKey` | `string` | `process.env.OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | API key |
-| `model` | `string` | `"gpt-4o-mini"` / `"claude-3-haiku-20240307"` | Model to use |
-| `baseUrl` | `string` | Provider default | Custom API endpoint |
-| `labels` | `string[]` | (required) | Legal classification labels |
-| `timeout` | `number` | `30000` | Request timeout in ms |
-| `retries` | `number` | `2` | Retry attempts with exponential backoff |
-| `systemPrompt` | `string` | Auto-generated | Custom system prompt |
+| Option         | Type                      | Default                                            | Description                             |
+| -------------- | ------------------------- | -------------------------------------------------- | --------------------------------------- |
+| `provider`     | `"openai" \| "anthropic"` | (required)                                         | LLM provider                            |
+| `apiKey`       | `string`                  | `process.env.OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | API key                                 |
+| `model`        | `string`                  | `"gpt-4o-mini"` / `"claude-3-haiku-20240307"`      | Model to use                            |
+| `baseUrl`      | `string`                  | Provider default                                   | Custom API endpoint                     |
+| `labels`       | `string[]`                | (required)                                         | Legal classification labels             |
+| `timeout`      | `number`                  | `30000`                                            | Request timeout in ms                   |
+| `retries`      | `number`                  | `2`                                                | Retry attempts with exponential backoff |
+| `systemPrompt` | `string`                  | Auto-generated                                     | Custom system prompt                    |
 
 The LLMClassifier automatically:
+
 - Normalizes confidence to [0, 1]
 - Fills missing labels with zero confidence
 - Strips markdown fences from responses
@@ -156,29 +157,29 @@ const result = await registry.classify("book a flight", "intents");
 const fallback = await registry.getFallbackChain("I want to fly");
 ```
 
-| Method | Description |
-|--------|-------------|
-| `register(classifier)` | Adds a classifier; first enabled one becomes default |
-| `get(name)` | Retrieves by name; returns `undefined` if not found |
-| `classify(input, name?, context?)` | Classifies with the named or default classifier |
-| `getFallbackChain(input)` | Tries each enabled classifier in priority order; returns first success |
+| Method                             | Description                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| `register(classifier)`             | Adds a classifier; first enabled one becomes default                   |
+| `get(name)`                        | Retrieves by name; returns `undefined` if not found                    |
+| `classify(input, name?, context?)` | Classifies with the named or default classifier                        |
+| `getFallbackChain(input)`          | Tries each enabled classifier in priority order; returns first success |
 
 ## Custom Classifier
 
 Implement the `Classifier` interface from `@reaatech/confidence-router-core`:
 
 ```typescript
-import type { Classifier, ClassificationResult } from "@reaatech/confidence-router-core";
+import type { Classifier, ClassificationResult } from '@reaatech/confidence-router-core';
 
 class CustomClassifier implements Classifier {
-  name = "custom";
-  type = "custom";
+  name = 'custom';
+  type = 'custom';
   enabled = true;
   priority = 1;
 
   async classify(input: string, context?: Record<string, unknown>): Promise<ClassificationResult> {
     return {
-      predictions: [{ label: "detected_intent", confidence: 0.95 }],
+      predictions: [{ label: 'detected_intent', confidence: 0.95 }],
     };
   }
 

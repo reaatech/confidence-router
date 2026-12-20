@@ -34,7 +34,7 @@ Requires **Node.js >= 22**.
 ## Quick Start
 
 ```typescript
-import { ConfidenceRouter } from "@reaatech/confidence-router";
+import { ConfidenceRouter } from '@reaatech/confidence-router';
 
 const router = new ConfidenceRouter({
   routeThreshold: 0.8,
@@ -45,12 +45,12 @@ const router = new ConfidenceRouter({
 // Make a routing decision from a classification result
 const decision = router.decide({
   predictions: [
-    { label: "book_flight", confidence: 0.92 },
-    { label: "check_status", confidence: 0.08 },
+    { label: 'book_flight', confidence: 0.92 },
+    { label: 'check_status', confidence: 0.08 },
   ],
 });
 
-console.log(decision.type);  // "ROUTE"
+console.log(decision.type); // "ROUTE"
 console.log(decision.target); // "book_flight"
 ```
 
@@ -66,67 +66,67 @@ const router = new ConfidenceRouter(config?, deps?);
 
 #### Constructor
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `config` | `Partial<RouterConfig>` | Optional configuration overrides |
-| `deps` | `ConfidenceRouterDeps` | Optional DI overrides for internal components |
+| Parameter | Type                    | Description                                   |
+| --------- | ----------------------- | --------------------------------------------- |
+| `config`  | `Partial<RouterConfig>` | Optional configuration overrides              |
+| `deps`    | `ConfidenceRouterDeps`  | Optional DI overrides for internal components |
 
 #### `RouterConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `routeThreshold` | `number` | `0.8` | Confidence above this routes to the top label |
-| `fallbackThreshold` | `number` | `0.3` | Confidence below this triggers fallback |
-| `clarificationEnabled` | `boolean` | `true` | Enable the clarify decision band |
-| `clarificationLanguages` | `string[]` | `["en"]` | Language codes for clarification prompts |
-| `clarificationPromptTemplate` | `string` | — | Custom prompt with `{options}` placeholder |
-| `maxClarificationOptions` | `number` | `3` | Max options to present in a clarify prompt |
-| `defaultClassifier` | `string` | — | Default classifier name to use |
-| `fallbackHandler` | `FallbackHandler` | — | Custom fallback decision handler |
+| Property                      | Type              | Default  | Description                                   |
+| ----------------------------- | ----------------- | -------- | --------------------------------------------- |
+| `routeThreshold`              | `number`          | `0.8`    | Confidence above this routes to the top label |
+| `fallbackThreshold`           | `number`          | `0.3`    | Confidence below this triggers fallback       |
+| `clarificationEnabled`        | `boolean`         | `true`   | Enable the clarify decision band              |
+| `clarificationLanguages`      | `string[]`        | `["en"]` | Language codes for clarification prompts      |
+| `clarificationPromptTemplate` | `string`          | —        | Custom prompt with `{options}` placeholder    |
+| `maxClarificationOptions`     | `number`          | `3`      | Max options to present in a clarify prompt    |
+| `defaultClassifier`           | `string`          | —        | Default classifier name to use                |
+| `fallbackHandler`             | `FallbackHandler` | —        | Custom fallback decision handler              |
 
 #### Core Methods
 
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `decide(classification)` | `RoutingDecision` | Evaluates classification against thresholds |
-| `decideBatch(classifications)` | `RoutingDecision[]` | Batch evaluates multiple classifications |
+| Method                                       | Returns                         | Description                                   |
+| -------------------------------------------- | ------------------------------- | --------------------------------------------- |
+| `decide(classification)`                     | `RoutingDecision`               | Evaluates classification against thresholds   |
+| `decideBatch(classifications)`               | `RoutingDecision[]`             | Batch evaluates multiple classifications      |
 | `classify(input, classifierName?, context?)` | `Promise<ClassificationResult>` | Classifies input with a registered classifier |
-| `process(input, classifierName?)` | `Promise<RoutingDecision>` | End-to-end: classify then decide |
-| `classifyWithFallback(input)` | `Promise<ClassificationResult>` | Runs the fallback chain of classifiers |
+| `process(input, classifierName?)`            | `Promise<RoutingDecision>`      | End-to-end: classify then decide              |
+| `classifyWithFallback(input)`                | `Promise<ClassificationResult>` | Runs the fallback chain of classifiers        |
 
 #### Configuration Methods
 
-| Method | Description |
-|--------|-------------|
+| Method                 | Description                                                |
+| ---------------------- | ---------------------------------------------------------- |
 | `updateConfig(config)` | Merges new config; re-creates the internal decision engine |
-| `getConfig()` | Returns a copy of the current configuration |
+| `getConfig()`          | Returns a copy of the current configuration                |
 
 #### Classifier Management
 
-| Method | Description |
-|--------|-------------|
-| `registerClassifier(classifier)` | Registers a new classifier for use |
-| `getClassifier(name)` | Retrieves a registered classifier by name |
+| Method                           | Description                               |
+| -------------------------------- | ----------------------------------------- |
+| `registerClassifier(classifier)` | Registers a new classifier for use        |
+| `getClassifier(name)`            | Retrieves a registered classifier by name |
 
 #### Evaluation Methods
 
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `evaluate(dataset)` | `EvaluationMetrics` | Evaluates current thresholds against a dataset |
-| `optimizeThresholds(dataset, routeThresholds?, fallbackThresholds?)` | `OptimizedThresholds` | Grid search for optimal thresholds |
+| Method                                                               | Returns               | Description                                    |
+| -------------------------------------------------------------------- | --------------------- | ---------------------------------------------- |
+| `evaluate(dataset)`                                                  | `EvaluationMetrics`   | Evaluates current thresholds against a dataset |
+| `optimizeThresholds(dataset, routeThresholds?, fallbackThresholds?)` | `OptimizedThresholds` | Grid search for optimal thresholds             |
 
 ### `RouterFactory`
 
 ```typescript
-import { RouterFactory } from "@reaatech/confidence-router";
+import { RouterFactory } from '@reaatech/confidence-router';
 
 const router = RouterFactory.create({ routeThreshold: 0.9 });
 const defaultRouter = RouterFactory.createWithDefaults();
 ```
 
-| Method | Description |
-|--------|-------------|
-| `RouterFactory.create(config?)` | Creates a configured `ConfidenceRouter` |
+| Method                               | Description                                    |
+| ------------------------------------ | ---------------------------------------------- |
+| `RouterFactory.create(config?)`      | Creates a configured `ConfidenceRouter`        |
 | `RouterFactory.createWithDefaults()` | Creates a `ConfidenceRouter` with all defaults |
 
 ## Decision Tree
@@ -153,34 +153,36 @@ const defaultRouter = RouterFactory.createWithDefaults();
 ### With Built-in Classifiers
 
 ```typescript
-import { ConfidenceRouter, KeywordClassifier } from "@reaatech/confidence-router";
+import { ConfidenceRouter, KeywordClassifier } from '@reaatech/confidence-router';
 
 const router = new ConfidenceRouter();
 
-router.registerClassifier(new KeywordClassifier([
-  { label: "book", keywords: ["book", "reserve"] },
-  { label: "cancel", keywords: ["cancel", "refund"] },
-  { label: "status", keywords: ["status", "track"] },
-]));
+router.registerClassifier(
+  new KeywordClassifier([
+    { label: 'book', keywords: ['book', 'reserve'] },
+    { label: 'cancel', keywords: ['cancel', 'refund'] },
+    { label: 'status', keywords: ['status', 'track'] },
+  ]),
+);
 
-const decision = await router.process("I want to book a flight");
+const decision = await router.process('I want to book a flight');
 ```
 
 ### Multi-language Clarification
 
 ```typescript
 const router = new ConfidenceRouter({
-  clarificationLanguages: ["en", "es", "ja"],
+  clarificationLanguages: ['en', 'es', 'ja'],
 });
 
 const decision = router.decide({
   predictions: [
-    { label: "book_flight", confidence: 0.55 },
-    { label: "check_status", confidence: 0.45 },
+    { label: 'book_flight', confidence: 0.55 },
+    { label: 'check_status', confidence: 0.45 },
   ],
 });
 
-console.log(decision.type);  // "CLARIFY"
+console.log(decision.type); // "CLARIFY"
 console.log(decision.prompt); // "Did you mean: book_flight or check_status?"
 ```
 
@@ -191,8 +193,8 @@ const router = new ConfidenceRouter();
 
 const dataset = {
   examples: [
-    { input: "book a flight", expectedLabel: "book_flight" },
-    { input: "cancel reservation", expectedLabel: "cancel" },
+    { input: 'book a flight', expectedLabel: 'book_flight' },
+    { input: 'cancel reservation', expectedLabel: 'cancel' },
   ],
 };
 

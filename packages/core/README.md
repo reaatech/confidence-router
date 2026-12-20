@@ -29,16 +29,21 @@ pnpm add @reaatech/confidence-router-core
 ## Quick Start
 
 ```typescript
-import { DecisionEngine, mergeConfig, RouterError, RouterErrorType } from "@reaatech/confidence-router-core";
+import {
+  DecisionEngine,
+  mergeConfig,
+  RouterError,
+  RouterErrorType,
+} from '@reaatech/confidence-router-core';
 
 const engine = new DecisionEngine(
-  mergeConfig({ routeThreshold: 0.8, fallbackThreshold: 0.3, clarificationEnabled: true })
+  mergeConfig({ routeThreshold: 0.8, fallbackThreshold: 0.3, clarificationEnabled: true }),
 );
 
 const decision = engine.decide({
   predictions: [
-    { label: "book_flight", confidence: 0.92 },
-    { label: "check_status", confidence: 0.08 },
+    { label: 'book_flight', confidence: 0.92 },
+    { label: 'check_status', confidence: 0.08 },
   ],
 });
 
@@ -49,80 +54,78 @@ console.log(decision.type); // "ROUTE"
 
 ### Types
 
-| Export | Description |
-|--------|-------------|
-| `Prediction` | `{ label: string; confidence: number; metadata?: Record<string, unknown> }` |
-| `ClassificationResult` | `{ predictions: Prediction[]; metadata?: ... }` |
-| `RoutingDecision` | `{ type: DecisionType; confidence?, target?, prompt?, options?, metadata? }` |
-| `RouterConfig` | All configuration fields: `routeThreshold`, `fallbackThreshold`, `clarificationEnabled`, `clarificationLanguages?`, `maxClarificationOptions?`, etc. |
-| `DecisionType` | Union: `"ROUTE" \| "CLARIFY" \| "FALLBACK"` |
-| `Classifier` | Interface: `name`, `type`, `enabled`, `priority`, `classify(input, context?)`, `validate?()` |
-| `LanguageConfig` | `{ code, name, nativeName, direction, clarificationTemplates, formatting }` |
-| `EvaluationDataset` | `{ examples: LabeledExample[]; metadata? }` |
-| `LabeledExample` | `{ input, expectedLabel, expectedDecision?, predictions?, context? }` |
-| `EvaluationMetrics` | `{ accuracy, precision, recall, f1Score, confusionMatrix, decisionsByType }` |
-| `OptimizedThresholds` | `{ routeThreshold, fallbackThreshold, score, metrics }` |
-| `FallbackHandler` | `(classification: ClassificationResult) => RoutingDecision` |
+| Export                 | Description                                                                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Prediction`           | `{ label: string; confidence: number; metadata?: Record<string, unknown> }`                                                                          |
+| `ClassificationResult` | `{ predictions: Prediction[]; metadata?: ... }`                                                                                                      |
+| `RoutingDecision`      | `{ type: DecisionType; confidence?, target?, prompt?, options?, metadata? }`                                                                         |
+| `RouterConfig`         | All configuration fields: `routeThreshold`, `fallbackThreshold`, `clarificationEnabled`, `clarificationLanguages?`, `maxClarificationOptions?`, etc. |
+| `DecisionType`         | Union: `"ROUTE" \| "CLARIFY" \| "FALLBACK"`                                                                                                          |
+| `Classifier`           | Interface: `name`, `type`, `enabled`, `priority`, `classify(input, context?)`, `validate?()`                                                         |
+| `LanguageConfig`       | `{ code, name, nativeName, direction, clarificationTemplates, formatting }`                                                                          |
+| `EvaluationDataset`    | `{ examples: LabeledExample[]; metadata? }`                                                                                                          |
+| `LabeledExample`       | `{ input, expectedLabel, expectedDecision?, predictions?, context? }`                                                                                |
+| `EvaluationMetrics`    | `{ accuracy, precision, recall, f1Score, confusionMatrix, decisionsByType }`                                                                         |
+| `OptimizedThresholds`  | `{ routeThreshold, fallbackThreshold, score, metrics }`                                                                                              |
+| `FallbackHandler`      | `(classification: ClassificationResult) => RoutingDecision`                                                                                          |
 
 ### Errors
 
 All errors extend the standard `Error` class and carry a `type` discriminator.
 
-| Class | Type Enum | When |
-|-------|-----------|------|
-| `RouterError` | (varies) | Base class for all routing errors |
-| `RouterErrorType.CONFIGURATION_ERROR` | — | Invalid configuration |
-| `RouterErrorType.CLASSIFICATION_ERROR` | — | Invalid classifier output |
-| `RouterErrorType.LANGUAGE_NOT_SUPPORTED` | — | Unknown language code |
-| `RouterErrorType.THRESHOLD_INVALID` | — | Threshold out of [0, 1] range |
-| `RouterErrorType.CLASSIFIER_NOT_FOUND` | — | Named classifier not registered |
-| `RouterErrorType.DATASET_INVALID` | — | Evaluation dataset invalid |
+| Class                                    | Type Enum | When                              |
+| ---------------------------------------- | --------- | --------------------------------- |
+| `RouterError`                            | (varies)  | Base class for all routing errors |
+| `RouterErrorType.CONFIGURATION_ERROR`    | —         | Invalid configuration             |
+| `RouterErrorType.CLASSIFICATION_ERROR`   | —         | Invalid classifier output         |
+| `RouterErrorType.LANGUAGE_NOT_SUPPORTED` | —         | Unknown language code             |
+| `RouterErrorType.THRESHOLD_INVALID`      | —         | Threshold out of [0, 1] range     |
+| `RouterErrorType.CLASSIFIER_NOT_FOUND`   | —         | Named classifier not registered   |
+| `RouterErrorType.DATASET_INVALID`        | —         | Evaluation dataset invalid        |
 
 ```typescript
-import { RouterError, RouterErrorType } from "@reaatech/confidence-router-core";
+import { RouterError, RouterErrorType } from '@reaatech/confidence-router-core';
 
-throw new RouterError(
-  RouterErrorType.THRESHOLD_INVALID,
-  "routeThreshold must be between 0 and 1",
-  { detail: "extra context" }
-);
+throw new RouterError(RouterErrorType.THRESHOLD_INVALID, 'routeThreshold must be between 0 and 1', {
+  detail: 'extra context',
+});
 ```
 
 ### DecisionEngine
 
 ```typescript
-import { DecisionEngine } from "@reaatech/confidence-router-core";
+import { DecisionEngine } from '@reaatech/confidence-router-core';
 ```
 
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `decide(classification)` | `RoutingDecision` | Evaluates top prediction confidence against configured thresholds |
-| `evaluateThresholds(score)` | `DecisionType` | Maps a raw confidence score to `ROUTE`, `CLARIFY`, or `FALLBACK` |
+| Method                      | Returns           | Description                                                       |
+| --------------------------- | ----------------- | ----------------------------------------------------------------- |
+| `decide(classification)`    | `RoutingDecision` | Evaluates top prediction confidence against configured thresholds |
+| `evaluateThresholds(score)` | `DecisionType`    | Maps a raw confidence score to `ROUTE`, `CLARIFY`, or `FALLBACK`  |
 
 ### Configuration Utilities
 
-| Export | Description |
-|--------|-------------|
-| `DEFAULT_CONFIG` | Default `RouterConfig` (`routeThreshold: 0.8`, `fallbackThreshold: 0.3`, `clarificationEnabled: true`) |
-| `validateConfig(config)` | Throws `RouterError` if thresholds are invalid or `maxClarificationOptions < 2` |
-| `mergeConfig(partial?)` | Merges a partial config with defaults |
+| Export                   | Description                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `DEFAULT_CONFIG`         | Default `RouterConfig` (`routeThreshold: 0.8`, `fallbackThreshold: 0.3`, `clarificationEnabled: true`) |
+| `validateConfig(config)` | Throws `RouterError` if thresholds are invalid or `maxClarificationOptions < 2`                        |
+| `mergeConfig(partial?)`  | Merges a partial config with defaults                                                                  |
 
 ### Dependency Injection Interfaces
 
-| Interface | Methods |
-|-----------|---------|
-| `RouterInterface` | `decide()`, `getConfig()`, `updateConfig()` |
-| `ClassifierRegistryInterface` | `register()`, `get()`, `classify()`, `getFallbackChain()` |
-| `LanguageManagerInterface` | `getLanguage()`, `addLanguage()`, `hasLanguage()`, `getSupportedLanguages()` |
-| `PromptGeneratorInterface` | `generate(predictions, languageCode, customTemplate?, maxOptions?)` |
-| `ConfidenceRouterDeps` | `{ languageManager?, promptGenerator?, classifierRegistry? }` |
+| Interface                     | Methods                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| `RouterInterface`             | `decide()`, `getConfig()`, `updateConfig()`                                  |
+| `ClassifierRegistryInterface` | `register()`, `get()`, `classify()`, `getFallbackChain()`                    |
+| `LanguageManagerInterface`    | `getLanguage()`, `addLanguage()`, `hasLanguage()`, `getSupportedLanguages()` |
+| `PromptGeneratorInterface`    | `generate(predictions, languageCode, customTemplate?, maxOptions?)`          |
+| `ConfidenceRouterDeps`        | `{ languageManager?, promptGenerator?, classifierRegistry? }`                |
 
 ## Usage with Dependency Injection
 
 The `ConfidenceRouterDeps` interface allows callers to inject custom implementations:
 
 ```typescript
-import type { ConfidenceRouterDeps } from "@reaatech/confidence-router-core";
+import type { ConfidenceRouterDeps } from '@reaatech/confidence-router-core';
 
 const deps: ConfidenceRouterDeps = {
   languageManager: new CustomLanguageManager(),

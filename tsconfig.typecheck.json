@@ -1,7 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@reaatech/confidence-router-core": ["./packages/core/src/index.ts"],
       "@reaatech/confidence-router-classifiers": ["./packages/classifiers/src/index.ts"],

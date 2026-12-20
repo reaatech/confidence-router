@@ -64,7 +64,7 @@ pnpm lint
 ## Quick Start
 
 ```typescript
-import { ConfidenceRouter, KeywordClassifier } from "@reaatech/confidence-router";
+import { ConfidenceRouter, KeywordClassifier } from '@reaatech/confidence-router';
 
 const router = new ConfidenceRouter({
   routeThreshold: 0.8,
@@ -72,13 +72,15 @@ const router = new ConfidenceRouter({
   clarificationEnabled: true,
 });
 
-router.registerClassifier(new KeywordClassifier([
-  { label: "book_flight", keywords: ["flight", "fly", "ticket"] },
-  { label: "cancel_booking", keywords: ["cancel", "refund"] },
-]));
+router.registerClassifier(
+  new KeywordClassifier([
+    { label: 'book_flight', keywords: ['flight', 'fly', 'ticket'] },
+    { label: 'cancel_booking', keywords: ['cancel', 'refund'] },
+  ]),
+);
 
-const decision = await router.process("I want to book a flight to Paris");
-console.log(decision.type);  // "ROUTE"
+const decision = await router.process('I want to book a flight to Paris');
+console.log(decision.type); // "ROUTE"
 console.log(decision.target); // "book_flight"
 ```
 
@@ -86,13 +88,13 @@ See the [`examples/`](./examples/) directory for complete working samples, inclu
 
 ## Packages
 
-| Package | Description |
-| ------- | ----------- |
-| [`@reaatech/confidence-router`](./packages/confidence-router) | Main entry point — routers, factory, barrel exports |
-| [`@reaatech/confidence-router-core`](./packages/core) | Core types, errors, config, and DecisionEngine |
+| Package                                                             | Description                                                    |
+| ------------------------------------------------------------------- | -------------------------------------------------------------- |
+| [`@reaatech/confidence-router`](./packages/confidence-router)       | Main entry point — routers, factory, barrel exports            |
+| [`@reaatech/confidence-router-core`](./packages/core)               | Core types, errors, config, and DecisionEngine                 |
 | [`@reaatech/confidence-router-classifiers`](./packages/classifiers) | Pluggable classifier implementations (keyword, embedding, LLM) |
-| [`@reaatech/confidence-router-languages`](./packages/languages) | Multi-language support with 47 built-in locales |
-| [`@reaatech/confidence-router-evaluation`](./packages/evaluation) | Threshold optimization and evaluation harness |
+| [`@reaatech/confidence-router-languages`](./packages/languages)     | Multi-language support with 47 built-in locales                |
+| [`@reaatech/confidence-router-evaluation`](./packages/evaluation)   | Threshold optimization and evaluation harness                  |
 
 ## Documentation
 

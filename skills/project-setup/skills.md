@@ -1,17 +1,20 @@
 # Project Setup Agent
 
 ## Purpose
+
 Initialize and configure the confidence-router monorepo with all necessary tooling and configurations for enterprise-grade TypeScript development.
 
 ## Capabilities
 
 ### Monorepo Initialization
+
 - Initialize pnpm workspace with `pnpm-workspace.yaml`
 - Create scoped packages under `packages/*` and examples under `examples/*`
 - Configure root `package.json` with `private: true`
 - Set up `turbo.json` for build/test orchestration
 
 ### Package Scaffolding
+
 - Create per-package `package.json` with dual ESM/CJS exports
 - Set up per-package `tsup.config.ts` for building
 - Create per-package `tsconfig.json` extending root
@@ -19,51 +22,60 @@ Initialize and configure the confidence-router monorepo with all necessary tooli
 - Create per-package `src/` and `tests/` directories
 
 ### Code Quality Tools
+
 - Configure Biome for lint + format (`biome.json`)
 - Set up organizeImports, noExplicitAny, noNonNullAssertion rules
 - Configure consistent quote style, trailing commas, indent width
 
 ### Testing Framework
+
 - Configure Vitest 3 per package
 - Set up coverage reporting with v8 provider
 - Configure test matrix (Node 20 + 22) in CI
 - Create example test files with descriptive naming
 
 ### Build Configuration
+
 - Configure tsup per package (entry: src/index.ts, format: [cjs, esm], dts: true)
 - Orchestrate builds via turbo (dependsOn: ^build)
 - Clean output directories (`rm -rf dist`) per package
 
 ### CI/CD Pipeline
+
 - Create `.github/workflows/ci.yml` with separated jobs (install → audit, format, lint, typecheck → build → test, coverage → all-checks)
 - Create `.github/workflows/release.yml` with changesets/action for publishing
 - Configure pnpm store caching with actions/cache@v4
 - Set up Dependabot via `.github/dependabot.yml`
 
 ### Versioning
+
 - Initialize Changesets with `.changeset/config.json`
 - Configure GitHub changelog integration
 - Set `access: public` for scoped packages
 - Set `updateInternalDependencies: patch`
 
 ## Triggers
+
 - Initial project creation
 - Environment setup for new developers
 - Adding a new package to the monorepo
 - CI/CD pipeline configuration
 
 ## Dependencies
+
 - None (this is typically the first agent to run)
 
 ## Configuration
 
 ### Environment Variables
+
 ```bash
 NODE_VERSION=22
 PACKAGE_MANAGER=pnpm@10
 ```
 
 ### Setup Options
+
 ```json
 {
   "typescript": {
@@ -98,6 +110,7 @@ PACKAGE_MANAGER=pnpm@10
 ## Examples
 
 ### Basic Monorepo Setup
+
 ```bash
 # Initialize workspace
 echo 'packages:
@@ -112,6 +125,7 @@ pnpm changeset init
 ```
 
 ### Per-Package package.json
+
 ```json
 {
   "name": "@reaatech/confidence-router-core",
@@ -147,6 +161,7 @@ pnpm changeset init
 ```
 
 ### Per-Package tsconfig.json
+
 ```json
 {
   "extends": "../../tsconfig.json",
@@ -159,6 +174,7 @@ pnpm changeset init
 ```
 
 ### Per-Package tsup.config.ts
+
 ```typescript
 import { defineConfig } from 'tsup';
 export default defineConfig({
@@ -170,6 +186,7 @@ export default defineConfig({
 ```
 
 ### Per-Package vitest.config.ts
+
 ```typescript
 import { defineConfig } from 'vitest/config';
 export default defineConfig({
@@ -184,6 +201,7 @@ export default defineConfig({
 ```
 
 ### Root Scripts
+
 ```json
 {
   "scripts": {
@@ -204,6 +222,7 @@ export default defineConfig({
 ```
 
 ### Turbo Configuration
+
 ```json
 {
   "$schema": "https://turbo.build/schema.json",
@@ -219,6 +238,7 @@ export default defineConfig({
 ```
 
 ### CI Workflow (ci.yml)
+
 ```yaml
 name: CI
 on:
@@ -235,23 +255,24 @@ jobs:
   audit:
     # checkout → setup → install → pnpm audit
   format:
-    needs: install  # checkout → restore cache → biome format --write . && git diff --exit-code
+    needs: install # checkout → restore cache → biome format --write . && git diff --exit-code
   lint:
-    needs: install  # checkout → restore cache → biome check .
+    needs: install # checkout → restore cache → biome check .
   typecheck:
-    needs: install  # checkout → restore cache → pnpm typecheck
+    needs: install # checkout → restore cache → pnpm typecheck
   build:
-    needs: [lint, typecheck]  # checkout → restore cache → pnpm build → upload artifacts
+    needs: [lint, typecheck] # checkout → restore cache → pnpm build → upload artifacts
   test:
-    needs: build     # matrix: node [20, 22] → download artifacts → pnpm test
+    needs: build # matrix: node [20, 22] → download artifacts → pnpm test
   coverage:
-    needs: build     # download artifacts → pnpm test:coverage → upload reports
+    needs: build # download artifacts → pnpm test:coverage → upload reports
   all-checks:
     needs: [audit, format, lint, typecheck, build, test, coverage]
     if: always()
 ```
 
 ### Release Workflow (release.yml)
+
 ```yaml
 name: Release
 on:
@@ -306,17 +327,20 @@ confidence-router/
 ## Quality Standards
 
 ### TypeScript Configuration
+
 - Strict mode enabled with all individual flags
 - NodeNext module/moduleResolution
 - ES2022 target, verbatimModuleSyntax
 - No composite project references
 
 ### Code Quality
+
 - Biome for lint + format (single tool, no ESLint/Prettier)
 - noExplicitAny and noNonNullAssertion as errors
 - Consistent formatting: single quotes, trailing commas, 2-space indent
 
 ### Testing Standards
+
 - Per-package vitest configs
 - Coverage via @vitest/coverage-v8
 - Test matrix: Node 20 + 22 in CI
@@ -324,12 +348,14 @@ confidence-router/
 ## Error Handling
 
 ### Common Issues
+
 1. **Dependency Conflicts**: pnpm's strict dependency resolution
 2. **TypeScript Errors**: Strict config with clear error messages
 3. **CI/CD Failures**: Separated job structure for fast signal
 4. **Workspace Resolution**: `workspace:*` protocol for internal deps
 
 ### Recovery Strategies
+
 - `pnpm install --frozen-lockfile` in CI for reproducibility
 - Per-package `rm -rf dist` in clean script
 - Turbo cache for fast rebuilds
@@ -338,11 +364,13 @@ confidence-router/
 ## Security Considerations
 
 ### Dependency Security
+
 - `pnpm audit --audit-level moderate` in CI
 - Dependabot weekly updates
 - `strict-peer-dependencies=true` in `.npmrc`
 
 ### Code Security
+
 - Input validation in configuration utilities
 - Secure defaults (no implicit any, strict null checks)
 - npm provenance for published packages

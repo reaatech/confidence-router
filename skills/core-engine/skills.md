@@ -1,22 +1,26 @@
 # Core Engine Agent
 
 ## Purpose
+
 Implement the decision engine, routing logic, type system, and configuration management in `@reaatech/confidence-router-core`. This is the foundation package — all other packages depend on it.
 
 ## Capabilities
 
 ### Decision Engine Implementation
+
 - Implement `DecisionEngine` class with threshold evaluation
 - Create threshold comparison logic: `score >= route → ROUTE`, `score < fallback → FALLBACK`, otherwise `CLARIFY`
 - Validate classification inputs (non-empty predictions, confidence in [0,1])
 - Return typed `RoutingDecision` objects
 
 ### Type System Design
+
 - Define all public interfaces: `Prediction`, `ClassificationResult`, `RoutingDecision`, `RouterConfig`
 - Create DI interfaces: `RouterInterface`, `ClassifierRegistryInterface`, `LanguageManagerInterface`, `PromptGeneratorInterface`, `ConfidenceRouterDeps`
 - Define error hierarchy: `RouterError` class + `RouterErrorType` enum (6 variants)
 
 ### Configuration System
+
 - Implement `DEFAULT_CONFIG` with sensible defaults (routeThreshold: 0.8, fallbackThreshold: 0.3)
 - Create `validateConfig()` to enforce `fallbackThreshold < routeThreshold` and [0,1] bounds
 - Create `mergeConfig()` for partial configuration merging
@@ -41,18 +45,21 @@ packages/core/
 ```
 
 ## Triggers
+
 - Core functionality development
 - Algorithm implementation
 - Adding new types or interfaces
 - Configuration system changes
 
 ## Dependencies
+
 - Project Setup Agent (for package scaffolding)
 - Testing Agent (for test implementation)
 
 ## Configuration
 
 ### Default Thresholds
+
 ```typescript
 const DEFAULT_CONFIG: RouterConfig = {
   routeThreshold: 0.8,
@@ -64,6 +71,7 @@ const DEFAULT_CONFIG: RouterConfig = {
 ```
 
 ### Error Types
+
 ```typescript
 enum RouterErrorType {
   CONFIGURATION_ERROR = 'CONFIGURATION_ERROR',
@@ -78,6 +86,7 @@ enum RouterErrorType {
 ## Examples
 
 ### DecisionEngine
+
 ```typescript
 import { DecisionEngine, mergeConfig } from '@reaatech/confidence-router-core';
 
@@ -93,6 +102,7 @@ const decision = engine.decide({
 ```
 
 ### Dependency Injection Interface
+
 ```typescript
 import type {
   RouterInterface,
@@ -102,7 +112,10 @@ import type {
 
 // RouterInterface enables evaluation to work without importing ConfidenceRouter
 class ThresholdOptimizer {
-  constructor(private router: RouterInterface, private dataset: EvaluationDataset) {}
+  constructor(
+    private router: RouterInterface,
+    private dataset: EvaluationDataset,
+  ) {}
 }
 
 // ConfidenceRouterDeps allows swapping internal components
@@ -113,6 +126,7 @@ const deps: ConfidenceRouterDeps = {
 ```
 
 ### Config Validation
+
 ```typescript
 import { validateConfig, mergeConfig } from '@reaatech/confidence-router-core';
 
@@ -130,16 +144,19 @@ The core package produces `dist/index.cjs` + `dist/index.js` + `dist/index.d.ts`
 ## Quality Standards
 
 ### Code Quality
+
 - 100% TypeScript strict mode compliance (all individual strict flags)
 - Comprehensive input validation with typed errors
 - Clear separation between types, engine, and config
 
 ### Performance
+
 - Decision time < 1ms (pure CPU, no I/O)
 - Zero memory allocations beyond the returned object
 - Engine is stateless — no caching required
 
 ### Testing
+
 - Unit tests for all decision paths (ROUTE, CLARIFY, FALLBACK)
 - Edge cases: empty predictions, out-of-range confidence, threshold boundaries
 - Config validation: invalid ranges, inconsistent thresholds
@@ -147,12 +164,14 @@ The core package produces `dist/index.cjs` + `dist/index.js` + `dist/index.d.ts`
 ## Integration Points
 
 ### With Other Packages
+
 - **classifiers**: Depends on core for `Classifier` interface, `ClassificationResult`, `RouterError`
 - **languages**: Depends on core for `LanguageConfig`, `Prediction`, `RouterError`
 - **evaluation**: Depends on core for `RouterInterface`, `EvaluationDataset`, `EvaluationMetrics`
 - **confidence-router**: Depends on core for all types + DI interfaces + DecisionEngine
 
 ### Package Dependency
+
 ```
 core (leaf — zero internal deps)
   ↑

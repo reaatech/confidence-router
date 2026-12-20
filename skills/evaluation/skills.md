@@ -1,40 +1,47 @@
 # Evaluation Agent
 
 ## Purpose
+
 Build the evaluation harness and threshold optimization system in `@reaatech/confidence-router-evaluation`. Performs grid search across threshold combinations to maximize F1 score against labeled datasets.
 
 ## Capabilities
 
 ### Threshold Optimization
+
 - Grid search across `routeThreshold` and `fallbackThreshold` combinations
 - Automatic F1 score calculation for each combination
 - Skip invalid combinations (`fallback >= route`)
 - Always restore original thresholds after optimization (even on error)
 
 ### Metrics Calculation
+
 - Accuracy, precision, recall, F1 score
 - Confusion matrix per label
 - Decision type distribution (ROUTE / CLARIFY / FALLBACK counts)
 - Macro-averaged precision and recall across all classes
 
 ### Dataset Support
+
 - Accepts `EvaluationDataset` with `LabeledExample[]`
 - Works with datasets containing actual classifier predictions
 - Falls back to synthetic deterministic predictions when `predictions` are absent (hash-based confidence from input string)
 - Validates dataset integrity (non-empty, all examples have `input` and `expectedLabel`)
 
 ### RouterInterface Decoupling
+
 - Accepts `RouterInterface` from core, not a concrete `ConfidenceRouter`
 - Any object implementing `decide()`, `getConfig()`, `updateConfig()` is valid
 - Enables independent testing without the barrel package
 
 ## Triggers
+
 - Performance tuning requirements
 - Threshold optimization for new datasets
 - Metrics reporting
 - A/B comparison of threshold strategies
 
 ## Dependencies
+
 - Core Engine Agent (package: `@reaatech/confidence-router-core` for `RouterInterface`, `EvaluationDataset`, `EvaluationMetrics`)
 - Project Setup Agent (for package scaffolding)
 
@@ -56,6 +63,7 @@ packages/evaluation/
 ## Examples
 
 ### Basic Evaluation
+
 ```typescript
 import { ThresholdOptimizer } from '@reaatech/confidence-router-evaluation';
 
@@ -69,17 +77,18 @@ const dataset: EvaluationDataset = {
 const optimizer = new ThresholdOptimizer(router, dataset);
 const metrics = optimizer.evaluateWithCurrentThresholds();
 
-console.log(metrics.f1Score);     // 0.85
-console.log(metrics.accuracy);    // 0.82
+console.log(metrics.f1Score); // 0.85
+console.log(metrics.accuracy); // 0.82
 ```
 
 ### Grid Search Optimization
+
 ```typescript
 const optimal = optimizer.gridSearch();
 
-console.log(optimal.routeThreshold);    // e.g., 0.75
+console.log(optimal.routeThreshold); // e.g., 0.75
 console.log(optimal.fallbackThreshold); // e.g., 0.20
-console.log(optimal.score);             // best F1 achieved
+console.log(optimal.score); // best F1 achieved
 
 // Apply optimal thresholds
 router.updateConfig({
@@ -89,23 +98,23 @@ router.updateConfig({
 ```
 
 ### Custom Threshold Ranges
+
 ```typescript
 const result = optimizer.gridSearch(
-  [0.75, 0.80, 0.85, 0.90],  // route candidates
-  [0.15, 0.20, 0.25]          // fallback candidates
+  [0.75, 0.8, 0.85, 0.9], // route candidates
+  [0.15, 0.2, 0.25], // fallback candidates
 );
 ```
 
 ### With Explicit Predictions
+
 ```typescript
 const dataset: EvaluationDataset = {
   examples: [
     {
       input: 'I need to fly to Tokyo',
       expectedLabel: 'book_flight',
-      predictions: [
-        { label: 'book_flight', confidence: 0.91 },
-      ],
+      predictions: [{ label: 'book_flight', confidence: 0.91 }],
     },
   ],
 };
@@ -122,16 +131,19 @@ console.log(metrics.decisionsByType);
 ## Quality Standards
 
 ### Metric Quality
+
 - Macro-averaged precision/recall across all classes
 - Confusion matrix tracks expected vs predicted per label
 - Edge cases: single-example dataset, all-same-label datasets
 
 ### Code Quality
+
 - 100% TypeScript strict mode
 - `RouterError.DATASET_INVALID` for malformed datasets
 - try/finally ensures config restoration even on grid search errors
 
 ### Performance
+
 - Grid search: O(routeCandidates × fallbackCandidates × datasetSize)
 - Default: 10 × 9 × N evaluations
 - Metrics calculation: single pass over decisions/actuals arrays

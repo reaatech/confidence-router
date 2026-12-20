@@ -15,6 +15,6 @@ If you discover a security vulnerability in `confidence-router`, please report i
 Instead, report via:
 
 - **GitHub Security Advisories**: [Open a private advisory](https://github.com/reaatech/confidence-router/security/advisories/new)
-- **Email**: security@reaatech.dev
+- **Email**: rick@reaatech.com
 
 We aim to respond to security reports within 48 hours and will work with you to verify, address, and disclose the issue appropriately.
