@@ -1,5 +1,19 @@
 # @reaatech/confidence-router-languages
 
+## 0.2.0
+
+### Minor Changes
+
+- [#79](https://github.com/reaatech/confidence-router/pull/79) [`0b696e4`](https://github.com/reaatech/confidence-router/commit/0b696e464c49a15113aa7f8aac4fe41140bc10b6) Thanks [@reaatech](https://github.com/reaatech)! - Modernize the toolchain and dependencies, harden CI and package verification, and publish with tokenless provenance and GitHub Packages mirroring.
+
+### Patch Changes
+
+- [#42](https://github.com/reaatech/confidence-router/pull/42) [`cada7fa`](https://github.com/reaatech/confidence-router/commit/cada7fa7152ec6a0dcd245abd724e87e15f4c97a) Thanks [@reaatech](https://github.com/reaatech)! - Fix: CI failing on main: Release
+
+  Closes [#41](https://github.com/reaatech/confidence-router/issues/41)
+- Updated dependencies [[`0b696e4`](https://github.com/reaatech/confidence-router/commit/0b696e464c49a15113aa7f8aac4fe41140bc10b6), [`cada7fa`](https://github.com/reaatech/confidence-router/commit/cada7fa7152ec6a0dcd245abd724e87e15f4c97a)]:
+  - @reaatech/confidence-router-core@0.2.0
+
 ## 0.1.2
 
 ### Patch Changes
