@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/confidence-router-evaluation",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Threshold optimization and evaluation harness for confidence-router",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",

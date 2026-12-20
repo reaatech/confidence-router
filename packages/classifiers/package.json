@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/confidence-router-classifiers",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Pluggable classifiers for confidence-router (keyword, embedding, LLM)",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
